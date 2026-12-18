@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Website</title>
+
+  <style>
+    /* =========================================================
+       EDIT YOUR COLORS HERE
+       Change any of these values and the whole site updates.
+       ========================================================= */
+    :root {
+      --brown:        #5a3a22;   /* dark brown: navbar, footer */
+      --light-brown:  #d9b992;   /* light brown: accents, borders */
+      --cream:        #f7eddc;   /* soft background */
+      --maroon:       #6d1a2b;   /* maroon: hero, headings, buttons */
+      --red:          #c0392b;   /* red: highlights, hover */
+      --text:         #2e1d12;   /* main text color */
+      --white:        #ffffff;
+    }
+
+    /* =========================================================
+       GENERAL STYLES
+       ========================================================= */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main { flex: 1; padding-top: 70px; }
+
+    /* Only the active page is shown */
+    .page { display: none; animation: fade .4s ease; }
+    .page.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+    .underline {
+      width: 70px; height: 4px;
+      background: var(--red);
+      margin: 0 auto 40px;
+      border-radius: 2px;
+    }
+
+    /* =========================================================
+       NAVIGATION BAR
+       ========================================================= */
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background: var(--brown);
+      box-shadow: 0 2px 10px rgba(0,0,0,.3);
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 8%;
+      height: 70px;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--light-brown);
+      text-decoration: none;
+    }
+    .logo span { color: var(--red); }
+
+    .nav-links { display: flex; list-style: none; gap: 28px; }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 2px;
+      border-bottom: 3px solid transparent;
+      transition: .25s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+      border-bottom-color: var(--red);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--light-brown);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       HOME PAGE
+       ========================================================= */
+    #home {
+      min-height: calc(100vh - 70px);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 8%;
+      background: linear-gradient(135deg, var(--maroon), var(--brown));
+      color: var(--white);
+    }
+    #home.active { display: flex; }
+
+    .hero-photo {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      border: 5px solid var(--light-brown);
+      background: var(--light-brown);
+      margin: 0 auto 25px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      overflow: hidden;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    #home h1 { font-size: 3rem; margin-bottom: 8px; }
+    #home h1 span { color: var(--light-brown); }
+    #home h3 { font-weight: 400; color: var(--light-brown); margin-bottom: 20px; }
+    #home p { max-width: 600px; margin: 0 auto 30px; }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      margin: 5px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 2px solid var(--red);
+      transition: .25s;
+    }
+    .btn-primary { background: var(--red); color: var(--white); }
+    .btn-primary:hover { background: transparent; }
+    .btn-outline { background: transparent; color: var(--white); border-color: var(--light-brown); }
+    .btn-outline:hover { background: var(--light-brown); color: var(--brown); }
+
+    /* =========================================================
+       ABOUT ME PAGE
+       ========================================================= */
+    #about { padding: 70px 8%; }
+    .about-box {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+    .about-box p { margin-bottom: 18px; }
+    .facts {
+      max-width: 800px;
+      margin: 35px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .fact {
+      background: var(--white);
+      padding: 22px;
+      border-radius: 12px;
+      border-top: 5px solid var(--maroon);
+      box-shadow: 0 4px 12px rgba(0,0,0,.12);
+      text-align: center;
+    }
+    .fact h3 { color: var(--maroon); margin-bottom: 6px; }
+
+    /* =========================================================
+       CONTACT PAGE
+       ========================================================= */
+    #contact { padding: 70px 8%; text-align: center; background: var(--light-brown); }
+    #contact .section-title { color: var(--brown); }
+    .contact-info { margin-bottom: 30px; }
+    .contact-info p { margin: 6px 0; }
+    .contact-info a { color: var(--maroon); font-weight: 600; text-decoration: none; }
+    .contact-info a:hover { color: var(--red); }
+
+    form {
+      max-width: 520px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    input, textarea {
+      padding: 13px;
+      border: 2px solid var(--brown);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--white);
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--red); }
+    form button {
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--maroon);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .25s;
+    }
+    form button:hover { background: var(--red); }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    footer {
+      background: var(--brown);
+      color: var(--light-brown);
+      text-align: center;
+      padding: 25px;
+    }
+
+    /* =========================================================
+       MOBILE VIEW
+       ========================================================= */
+    @media (max-width: 800px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 70px; left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        background: var(--brown);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .35s ease;
+      }
+      .nav-links.open { max-height: 300px; }
+      .nav-links li { text-align: center; }
+      .nav-links a { display: block; padding: 15px; border-bottom: none; }
+      .nav-links a:hover, .nav-links a.active { background: var(--maroon); }
+      #home h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =======================================================
+       NAVIGATION BAR
+       Each data-page must match a page id below.
+       ======================================================= -->
+  <header>
+    <nav>
+      <a href="#home" class="logo" data-page="home">My First <span>Web Page</span></a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-page="home" class="active">Home</a></li>
+        <li><a href="#about" data-page="about">About Me</a></li>
+        <li><a href="#contact" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         HOME PAGE
+         To use your own photo, replace the emoji inside
+         .hero-photo with:  <img src="your-photo.jpg" alt="My photo">
+         ===================================================== -->
+    <section id="home" class="page active">
+      <div>
+        <div class="hero-photo">🎓</div>
+        <h1>Hi, I'm <span>Mary</span></h1>
+        <h3>First-Year IT Student | Aspiring Web Developer</h3>
+        <p>I'm learning how to turn ideas into websites, apps, and useful tech solutions. Welcome to my corner of the internet!</p>
+        <a href="#about" class="btn btn-primary" data-page="about">About Me</a>
+        <a href="#contact" class="btn btn-outline" data-page="contact">Contact Me</a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ABOUT ME PAGE
+         ===================================================== -->
+    <section id="about" class="page">
+      <h2 class="section-title">About Me</h2>
+      <div class="underline"></div>
+      <div class="about-box">
+        <p>Hello! I'm <strong>Mary Rose</strong>, a first-year Information Technology student at <strong>Sorsogon State University</strong>. I'm just starting my journey in tech and I'm excited to learn something new every day.</p>
+        <p>I enjoy problem-solving, exploring how computers work, and designing websites. When I'm not studying, you'll find me listening to music, gaming, or learning new tools online.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><h3>🎓 Education</h3><p>BS Information Technology, 1st Year</p></div>
+        <div class="fact"><h3>💡 Interests</h3><p>Web design, programming, gaming</p></div>
+        <div class="fact"><h3>🎯 Goal</h3><p>To become a skilled web developer</p></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CONTACT PAGE
+         ===================================================== -->
+    <section id="contact" class="page">
+      <h2 class="section-title">Contact Me</h2>
+      <div class="underline"></div>
+      <div class="contact-info">
+        <p>I'm open to learning, collaborating, and meeting fellow tech enthusiasts.</p>
+        <p>Email: <a href="mailto:mary@gmail.com">mary@gmail.com</a></p>
+        <p>Facebook: <a href="https://facebook.com/mary">facebook.com/mary</a></p>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Thanks for your message! (Connect this form to a service like Formspree to receive messages.)'); this.reset();">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy;2026 My First Webpage</p>
+  </footer>
+
+  <!-- =======================================================
+       NAVIGATION SCRIPT
+       Shows one page at a time, highlights the active link,
+       and opens/closes the menu on phones.
+       ======================================================= -->
+  <script>
+    const pages    = document.querySelectorAll('.page');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const menu     = document.getElementById('navLinks');
+
+    function showPage(id) {
+      if (!document.getElementById(id)) id = 'home';
+      pages.forEach(p => p.classList.toggle('active', p.id === id));
+      navLinks.forEach(l => l.classList.toggle('active', l.dataset.page === id));
+      menu.classList.remove('open');
+      window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll('[data-page]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        showPage(link.dataset.page);
+        try { history.pushState(null, '', '#' + link.dataset.page); } catch (err) { /* ignored in restricted previews */ }
+      });
+    });
+
+    window.addEventListener('popstate', () => showPage(location.hash.slice(1) || 'home'));
+    document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('open'));
+
+    showPage(location.hash.slice(1) || 'home');
+  </script>
+
+</body>
+</html>
